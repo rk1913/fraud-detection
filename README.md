@@ -6,6 +6,21 @@ A modular, research-oriented financial transaction fraud detection system built 
 >
 > **Synthetic Dataset Disclaimer:** All experiments use **PaySim** (`PS_20174392719_1491204439457_log.csv`, ~471 MB), a **synthetic mobile-money simulation**. These results **do NOT establish real banking production performance**.
 
+**Quick Navigation:** [Application Preview](#application-preview) · [Research Highlights](#research-highlights) · [Key Features](#key-features) · [Architecture](#architecture) · [Verified Results](#ml-methodology--verified-experimental-results) · [Dashboard Screenshots](#dashboard-screenshots) · [Installation](#installation--local-execution) · [API Docs](#api-documentation) · [Testing](#testing--verification)
+
+---
+
+## Application Preview
+
+![Overview Dashboard](docs/images/overview.png)
+
+## Research Highlights
+
+- **Leak-free chronological evaluation:** Full `6,362,620`-row PaySim split strictly by hourly `step` (`[1, 323]` train / `[324, 378]` val / `[379, 743]` test), exposing a **7.6×** fraud-rate shift (`0.0575%` val → `0.4361%` test).
+- **Simulator shortcut discovery:** `amount == oldbalanceOrg` accounts for **`8,018 / 8,213` frauds (`97.63%`)** vs. **`0` legitimate `TRANSFER`/`CASH_OUT` rows**, driving `PR-AUC ≈ 1.0000` even without post-transaction balances.
+- **Controlled 4-way shortcut ablation:** Removing all direct & indirect balance-draining features (`REMOVE_BALANCE_DRAINING`) drops the validation champion to `PR-AUC = 0.8354` (test `PR-AUC = 0.9392`, `F1 = 0.8752`), demonstrating proxy leakage and deep-tree diagonal approximation.
+- **SHA-256 verified model profiles:** Switch explicitly between `pre_transaction` (21 features), `remove_balance_draining` (17 features), and `post_settlement_log` (32 features) via `ACTIVE_MODEL_PROFILE` with no silent fallback.
+
 ---
 
 ## Key Features
@@ -129,12 +144,21 @@ Full report: [reports/shortcut_ablation.md](reports/shortcut_ablation.md)
 ### SHAP Summary (`REMOVE_BALANCE_DRAINING` — `xgboost_weighted`)
 ![SHAP Summary Remove Balance Draining](reports/figures/shortcut_ablation/remove_balance_draining/shap_summary.png)
 
-### Dashboard UI Screenshots (Placeholder — To Be Added)
+## Dashboard Screenshots
 
-No dashboard UI screenshots are committed yet. To add genuine captures later:
-1. Launch FastAPI and Streamlit locally (commands below).
-2. Capture `overview.png`, `transaction_analysis.png`, `batch_analysis.png`, and `model_explainability.png` into `docs/screenshots/`.
-3. Embed them here with standard relative Markdown image links pointing to `docs/screenshots/overview.png`, etc.
+Genuine screenshots captured from the local Streamlit application connected to FastAPI (`ACTIVE_MODEL_PROFILE=remove_balance_draining`, synthetic example transactions only):
+
+### Transaction Analysis & SHAP Explanation
+![Transaction Analysis](docs/images/transaction_analysis.png)
+
+### Batch CSV Analysis
+![Batch Analysis](docs/images/batch_analysis.png)
+
+### Model Performance
+![Model Performance](docs/images/model_performance.png)
+
+### Model Explainability
+![Model Explainability](docs/images/model_explainability.png)
 
 ---
 
