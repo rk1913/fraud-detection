@@ -1,0 +1,11 @@
+# Slim Frontend Dashboard Dependencies (Streamlit Community Cloud)
+# Derived directly from third-party imports in dashboard/ (no api/ or src/ imports).
+# Streamlit Community Cloud auto-detects this file alongside dashboard/app.py,
+# avoiding heavy backend/training/test packages (xgboost, shap, scipy, fastapi, etc.).
+# Use root requirements.txt for full local development, training, and testing.
+# Use requirements-api.txt for the FastAPI backend on Render.
+
+streamlit>=1.35.0,<1.47.0
+pandas>=2.2.0,<2.4.0
+plotly>=5.20.0,<6.2.0
+requests>=2.31.0,<2.33.0
