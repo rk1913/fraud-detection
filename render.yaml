@@ -8,7 +8,7 @@ services:
     name: intelligent-fraud-detection-api
     runtime: python
     plan: free
-    buildCommand: pip install -r requirements.txt
+    buildCommand: pip install -r requirements-api.txt
     startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     autoDeploy: true
@@ -27,7 +27,12 @@ services:
         value: sqlite:///./data/fraud_detection.db
       - key: CORS_ORIGINS
         sync: false
+      # Safe Render Free defaults (512 MB RAM); set ENABLE_SHAP_ON_SINGLE_PREDICT="false" if OOM occurs
       - key: ENABLE_SHAP_ON_SINGLE_PREDICT
         value: "true"
+      - key: MAX_BATCH_SIZE
+        value: "2000"
+      - key: MAX_UPLOAD_MB
+        value: "5"
       - key: RATE_LIMIT_REQUESTS_PER_MIN
         value: "120"

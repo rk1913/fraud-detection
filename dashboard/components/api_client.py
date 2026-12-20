@@ -21,13 +21,23 @@ class ApiClientError(RuntimeError):
 
 
 def get_api_base_url() -> str:
+    """Resolve API base URL from Streamlit secrets, env var, or local default."""
+    try:
+        import streamlit as st  # noqa: PLC0415
+
+        secret_url = st.secrets.get("API_BASE_URL")
+        if secret_url:
+            return str(secret_url).rstrip("/")
+    except Exception:
+        # Running outside Streamlit or no secrets.toml configured; fall back cleanly.
+        pass
     return os.getenv("API_BASE_URL", "http://127.0.0.1:8000").rstrip("/")
 
 
 class FraudApiClient:
     """Reusable client for all FastAPI endpoints."""
 
-    def __init__(self, base_url: Optional[str] = None, timeout: int = 30) -> None:
+    def __init__(self, base_url: Optional[str] = None, timeout: int = 60) -> None:
         self.base_url = (base_url or get_api_base_url()).rstrip("/")
         self.timeout = timeout
 

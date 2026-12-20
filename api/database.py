@@ -74,6 +74,16 @@ _SessionLocal: Optional[sessionmaker[Session]] = None
 _active_db_url: Optional[str] = None
 
 
+def normalize_database_url(database_url: str) -> str:
+    """Normalize PostgreSQL URL schemes to SQLAlchemy 2.0 + psycopg v3 driver."""
+    url = database_url.strip()
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg://" + url.removeprefix("postgres://")
+    if url.startswith("postgresql://") and not url.startswith("postgresql+"):
+        return "postgresql+psycopg://" + url.removeprefix("postgresql://")
+    return url
+
+
 def _ensure_sqlite_dir(database_url: str) -> None:
     if database_url.startswith("sqlite:///"):
         raw = database_url.removeprefix("sqlite:///")
@@ -84,7 +94,7 @@ def _ensure_sqlite_dir(database_url: str) -> None:
 def get_engine(database_url: Optional[str] = None) -> Engine:
     """Create or return the singleton SQLAlchemy engine."""
     global _engine, _SessionLocal, _active_db_url
-    url = database_url or get_settings().database_url
+    url = normalize_database_url(database_url or get_settings().database_url)
     if _engine is not None and _active_db_url == url:
         return _engine
 

@@ -1,0 +1,27 @@
+# Slim Backend API Runtime Dependencies (Render / FastAPI)
+# Excludes dashboard-only (streamlit, requests, plotly, matplotlib, seaborn),
+# training-only (imbalanced-learn), and test-only (pytest, httpx) packages.
+# Use requirements.txt for full local development, training, and dashboard use.
+
+# Core Scientific & ML Inference Stack
+numpy>=1.26.0,<2.2.0
+pandas>=2.2.0,<2.4.0
+scikit-learn>=1.4.0,<1.7.0
+xgboost>=2.0.0,<3.1.0
+joblib>=1.3.0,<1.6.0
+scipy>=1.16.0,<1.18.0
+shap>=0.45.0,<0.48.0
+
+# Backend API
+fastapi>=0.111.0,<0.117.0
+pydantic>=2.7.0,<2.12.0
+pydantic-settings>=2.2.0,<2.10.0
+uvicorn[standard]>=0.29.0,<0.36.0
+python-multipart>=0.0.9,<0.0.21
+
+# Database (SQLite built-in + PostgreSQL driver)
+sqlalchemy>=2.0.29,<2.1.0
+psycopg[binary]>=3.2.0,<3.3.0
+
+# Configuration
+python-dotenv>=1.0.1,<1.2.0
