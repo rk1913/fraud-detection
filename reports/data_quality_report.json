@@ -1,0 +1,253 @@
+{
+  "row_count": 6362620,
+  "column_count": 11,
+  "memory_mb": 1104.13,
+  "columns": [
+    "step",
+    "type",
+    "amount",
+    "nameOrig",
+    "oldbalanceOrg",
+    "newbalanceOrig",
+    "nameDest",
+    "oldbalanceDest",
+    "newbalanceDest",
+    "isFraud",
+    "isFlaggedFraud"
+  ],
+  "dtypes": {
+    "step": "int32",
+    "type": "category",
+    "amount": "float64",
+    "nameOrig": "string",
+    "oldbalanceOrg": "float64",
+    "newbalanceOrig": "float64",
+    "nameDest": "string",
+    "oldbalanceDest": "float64",
+    "newbalanceDest": "float64",
+    "isFraud": "int8",
+    "isFlaggedFraud": "int8"
+  },
+  "missing_values": {
+    "step": 0,
+    "type": 0,
+    "amount": 0,
+    "nameOrig": 0,
+    "oldbalanceOrg": 0,
+    "newbalanceOrig": 0,
+    "nameDest": 0,
+    "oldbalanceDest": 0,
+    "newbalanceDest": 0,
+    "isFraud": 0,
+    "isFlaggedFraud": 0
+  },
+  "duplicate_rows": 0,
+  "invalid_transaction_types": 0,
+  "negative_value_counts": {
+    "step": 0,
+    "amount": 0,
+    "oldbalanceOrg": 0,
+    "newbalanceOrig": 0,
+    "oldbalanceDest": 0,
+    "newbalanceDest": 0
+  },
+  "non_finite_counts": {
+    "step": 0,
+    "amount": 0,
+    "oldbalanceOrg": 0,
+    "newbalanceOrig": 0,
+    "oldbalanceDest": 0,
+    "newbalanceDest": 0
+  },
+  "step_range": {
+    "min": 1,
+    "max": 743
+  },
+  "class_distribution": {
+    "0": 6354407,
+    "1": 8213
+  },
+  "fraud_rate": 0.001291,
+  "type_distribution": {
+    "CASH_OUT": 2237500,
+    "PAYMENT": 2151495,
+    "CASH_IN": 1399284,
+    "TRANSFER": 532909,
+    "DEBIT": 41432
+  },
+  "fraud_by_type": {
+    "CASH_IN": {
+      "total": 1399284,
+      "fraud_count": 0,
+      "fraud_rate_pct": 0.0
+    },
+    "CASH_OUT": {
+      "total": 2237500,
+      "fraud_count": 4116,
+      "fraud_rate_pct": 0.184
+    },
+    "DEBIT": {
+      "total": 41432,
+      "fraud_count": 0,
+      "fraud_rate_pct": 0.0
+    },
+    "PAYMENT": {
+      "total": 2151495,
+      "fraud_count": 0,
+      "fraud_rate_pct": 0.0
+    },
+    "TRANSFER": {
+      "total": 532909,
+      "fraud_count": 4097,
+      "fraud_rate_pct": 0.7688
+    }
+  },
+  "flagged_vs_fraud": {
+    "tp": 16,
+    "fp": 0,
+    "fn": 8197,
+    "tn": 6354407
+  },
+  "account_prefixes": {
+    "nameOrig": {
+      "C": 6362620
+    },
+    "nameDest": {
+      "C": 4211125,
+      "M": 2151495
+    }
+  },
+  "numeric_summary": {
+    "step": {
+      "mean": 243.3972,
+      "std": 142.332,
+      "min": 1.0,
+      "p25": 156.0,
+      "median": 239.0,
+      "p75": 335.0,
+      "p99": 681.0,
+      "max": 743.0
+    },
+    "amount": {
+      "mean": 179861.9035,
+      "std": 603858.2315,
+      "min": 0.0,
+      "p25": 13389.57,
+      "median": 74871.94,
+      "p75": 208721.4775,
+      "p99": 1615979.4716,
+      "max": 92445516.64
+    },
+    "oldbalanceOrg": {
+      "mean": 833883.1041,
+      "std": 2888242.673,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 14208.0,
+      "p75": 107315.175,
+      "p99": 16027256.1337,
+      "max": 59585040.37
+    },
+    "newbalanceOrig": {
+      "mean": 855113.6686,
+      "std": 2924048.503,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 0.0,
+      "p75": 144258.41,
+      "p99": 16176160.558,
+      "max": 49585040.37
+    },
+    "oldbalanceDest": {
+      "mean": 1100701.6665,
+      "std": 3399180.113,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 132705.665,
+      "p75": 943036.7075,
+      "p99": 12371819.1548,
+      "max": 356015889.35
+    },
+    "newbalanceDest": {
+      "mean": 1224996.3982,
+      "std": 3674128.9421,
+      "min": 0.0,
+      "p25": 0.0,
+      "median": 214661.44,
+      "p75": 1111909.25,
+      "p99": 13137866.941,
+      "max": 356179278.92
+    }
+  },
+  "outlier_summary_iqr": {
+    "step": {
+      "q1": 156.0,
+      "q3": 335.0,
+      "iqr": 179.0,
+      "lower": -112.5,
+      "upper": 603.5,
+      "outlier_count": 102688,
+      "outlier_pct": 1.6139
+    },
+    "amount": {
+      "q1": 13389.57,
+      "q3": 208721.4775,
+      "iqr": 195331.9075,
+      "lower": -279608.2913,
+      "upper": 501719.3387,
+      "outlier_count": 338078,
+      "outlier_pct": 5.3135
+    },
+    "oldbalanceOrg": {
+      "q1": 0.0,
+      "q3": 107315.175,
+      "iqr": 107315.175,
+      "lower": -160972.7625,
+      "upper": 268287.9375,
+      "outlier_count": 1112507,
+      "outlier_pct": 17.485
+    },
+    "newbalanceOrig": {
+      "q1": 0.0,
+      "q3": 144258.41,
+      "iqr": 144258.41,
+      "lower": -216387.615,
+      "upper": 360646.025,
+      "outlier_count": 1053391,
+      "outlier_pct": 16.5559
+    },
+    "oldbalanceDest": {
+      "q1": 0.0,
+      "q3": 943036.7075,
+      "iqr": 943036.7075,
+      "lower": -1414555.0613,
+      "upper": 2357591.7687,
+      "outlier_count": 786135,
+      "outlier_pct": 12.3555
+    },
+    "newbalanceDest": {
+      "q1": 0.0,
+      "q3": 1111909.25,
+      "iqr": 1111909.25,
+      "lower": -1667863.875,
+      "upper": 2779773.125,
+      "outlier_count": 738527,
+      "outlier_pct": 11.6073
+    }
+  },
+  "issues": [
+    {
+      "check": "leakage_isFlaggedFraud",
+      "severity": "info",
+      "count": 16,
+      "message": "isFlaggedFraud is an existing rule outcome (TP=16, FP=0, FN=8197) and is excluded from model inputs to avoid leakage."
+    },
+    {
+      "check": "merchant_zero_balance_pattern",
+      "severity": "info",
+      "count": 2151495,
+      "message": "2,151,495/2,151,495 merchant ('M') destination transactions have zero recorded old/new destination balance."
+    }
+  ],
+  "passed_critical_checks": true
+}

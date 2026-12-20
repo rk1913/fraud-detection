@@ -1,0 +1,7 @@
+model_name,family,resampling,train_rows_used,train_time_s,inference_latency_ms_per_row,val_threshold,val_pr_auc,val_roc_auc,val_precision,val_recall,val_f1,val_fpr,val_fnr,val_brier_score,best_params
+logistic_regression_balanced,LogisticRegression,none,4463587,22.289,0.000297,0.94,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.000234,
+decision_tree_balanced,DecisionTree,none,4463587,46.875,0.000371,0.999959,1.0,1.0,1.0,1.0,1.0,0.0,0.0,0.0001,
+random_forest_balanced,RandomForest,none,4463587,138.939,0.013686,0.56,1.0,1.0,1.0,1.0,1.0,0.0,0.0,7e-06,
+xgboost_weighted,XGBoost,none,4463587,10.493,0.000924,0.93,1.0,1.0,1.0,1.0,1.0,0.0,0.0,9e-06,
+xgboost_undersampled,XGBoost,undersample,76503,0.378,0.000413,0.62,1.0,1.0,1.0,1.0,1.0,0.0,0.0,6e-06,
+xgboost_tuned,XGBoost,none,4463587,85.41,0.000504,0.96,1.0,1.0,1.0,1.0,1.0,0.0,0.0,6.8e-05,"{'colsample_bytree': 0.8, 'learning_rate': 0.05, 'max_depth': 4, 'min_child_weight': 5, 'n_estimators': 200, 'reg_lambda': 2.0, 'subsample': 0.8}"

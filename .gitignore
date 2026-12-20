@@ -1,0 +1,52 @@
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environment & Secrets (keep .env.example committed)
+.env
+.env.*
+!.env.example
+kaggle.json
+*.pem
+*.key
+
+# Raw & Processed Datasets (never commit 471 MB PaySim CSV)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.zip
+
+# Local & Temporary Databases
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Temporary Test / Output Files
+scored_*.csv
+temp_*.csv
+tmp_*.csv
+e2e_*.csv
+models/artifacts/*.tmp
+models/artifacts/**/*.tmp
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Testing / Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS / IDE / Logs
+.DS_Store
+.vscode/
+.idea/
+*.log

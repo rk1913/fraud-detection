@@ -1,0 +1,626 @@
+{
+  "id": "remove_full_balance_match",
+  "label": "REMOVE_FULL_BALANCE_MATCH",
+  "description": "Removes only the exact-match shortcut `amount_equals_old_balance_org`.",
+  "rationale": "Directly ablates the #1 global coefficient verified to hold for 8,018/8,213 frauds and 0 legitimate TRANSFER/CASH_OUT rows. Leaves indirect encodings (`amount_to_old_balance_org_ratio`, `amount_exceeds_old_balance_org`) intact to measure whether models reconstruct the shortcut.",
+  "feature_count": 20,
+  "included_numeric_features": [
+    "amount",
+    "log_amount",
+    "oldbalanceOrg",
+    "oldbalanceDest",
+    "log_oldbalance_org",
+    "log_oldbalance_dest",
+    "amount_to_old_balance_org_ratio",
+    "amount_to_old_balance_dest_ratio",
+    "org_balance_was_zero",
+    "dest_balance_was_zero",
+    "amount_exceeds_old_balance_org",
+    "dest_is_merchant",
+    "hour_of_day",
+    "hour_sin",
+    "hour_cos"
+  ],
+  "included_transformed_features": [
+    "amount",
+    "log_amount",
+    "oldbalanceOrg",
+    "oldbalanceDest",
+    "log_oldbalance_org",
+    "log_oldbalance_dest",
+    "amount_to_old_balance_org_ratio",
+    "amount_to_old_balance_dest_ratio",
+    "org_balance_was_zero",
+    "dest_balance_was_zero",
+    "amount_exceeds_old_balance_org",
+    "dest_is_merchant",
+    "hour_of_day",
+    "hour_sin",
+    "hour_cos",
+    "type_PAYMENT",
+    "type_TRANSFER",
+    "type_CASH_OUT",
+    "type_DEBIT",
+    "type_CASH_IN"
+  ],
+  "excluded_from_baseline": [
+    "amount_equals_old_balance_org"
+  ],
+  "champion_model": "random_forest_balanced",
+  "champion_hyperparameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": "balanced_subsample",
+    "criterion": "gini",
+    "max_depth": 16,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 10,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 150,
+    "n_jobs": -1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "selected_threshold": 0.57,
+  "validation_metrics": {
+    "threshold": 0.57,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "pr_auc": 1.0,
+    "roc_auc": 1.0,
+    "brier_score": 2.2e-05,
+    "fpr": 0.0,
+    "fnr": 0.0,
+    "confusion_matrix": {
+      "tn": 979852,
+      "fp": 0,
+      "fn": 0,
+      "tp": 564
+    },
+    "expected_cost_proxy": {
+      "false_positive_cost": 5.0,
+      "false_negative_cost": 500.0,
+      "total_cost": 0.0,
+      "cost_per_10k_transactions": 0.0
+    },
+    "support": {
+      "total": 980416,
+      "actual_fraud": 564,
+      "predicted_fraud": 564
+    }
+  },
+  "test_metrics": {
+    "threshold": 0.57,
+    "precision": 0.99975,
+    "recall": 0.999251,
+    "f1": 0.999501,
+    "pr_auc": 0.999997,
+    "roc_auc": 1.0,
+    "brier_score": 2.9e-05,
+    "fpr": 1e-06,
+    "fnr": 0.000749,
+    "confusion_matrix": {
+      "tn": 914610,
+      "fp": 1,
+      "fn": 3,
+      "tp": 4003
+    },
+    "expected_cost_proxy": {
+      "false_positive_cost": 5.0,
+      "false_negative_cost": 500.0,
+      "total_cost": 1505.0,
+      "cost_per_10k_transactions": 16.38
+    },
+    "support": {
+      "total": 918617,
+      "actual_fraud": 4006,
+      "predicted_fraud": 4004
+    }
+  },
+  "test_operating_points": {
+    "recall_at_precision": {
+      "precision>=0.50": 1.0,
+      "precision>=0.75": 1.0,
+      "precision>=0.90": 1.0,
+      "precision>=0.95": 1.0
+    },
+    "precision_at_recall": {
+      "recall>=0.50": 1.0,
+      "recall>=0.75": 1.0,
+      "recall>=0.90": 1.0,
+      "recall>=0.95": 1.0
+    }
+  },
+  "test_calibration": {
+    "prob_true": [
+      0.0,
+      0.0,
+      0.0,
+      0.043715
+    ],
+    "prob_pred": [
+      0.0,
+      0.000268,
+      0.000381,
+      0.050707
+    ]
+  },
+  "calibration_error": {
+    "mean_abs_error": 0.00191,
+    "max_abs_error": 0.006992,
+    "bins": 4
+  },
+  "validation_comparison": [
+    {
+      "model_name": "random_forest_balanced",
+      "family": "RandomForest",
+      "resampling": "none",
+      "train_rows_used": 4463587,
+      "train_time_s": 127.089,
+      "inference_latency_ms_per_row": 0.013417,
+      "val_threshold": 0.57,
+      "val_pr_auc": 1.0,
+      "val_roc_auc": 1.0,
+      "val_precision": 1.0,
+      "val_recall": 1.0,
+      "val_f1": 1.0,
+      "val_fpr": 0.0,
+      "val_fnr": 0.0,
+      "val_brier_score": 2.2e-05
+    },
+    {
+      "model_name": "xgboost_tuned",
+      "family": "XGBoost",
+      "resampling": "none",
+      "train_rows_used": 4463587,
+      "train_time_s": 90.814,
+      "inference_latency_ms_per_row": 0.000605,
+      "val_threshold": 0.99,
+      "val_pr_auc": 1.0,
+      "val_roc_auc": 1.0,
+      "val_precision": 1.0,
+      "val_recall": 1.0,
+      "val_f1": 1.0,
+      "val_fpr": 0.0,
+      "val_fnr": 0.0,
+      "val_brier_score": 6.9e-05,
+      "best_params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "min_child_weight": 5,
+        "n_estimators": 200,
+        "reg_lambda": 2.0,
+        "subsample": 0.8
+      }
+    },
+    {
+      "model_name": "xgboost_weighted",
+      "family": "XGBoost",
+      "resampling": "none",
+      "train_rows_used": 4463587,
+      "train_time_s": 10.774,
+      "inference_latency_ms_per_row": 0.000862,
+      "val_threshold": 0.96,
+      "val_pr_auc": 1.0,
+      "val_roc_auc": 1.0,
+      "val_precision": 0.99823,
+      "val_recall": 1.0,
+      "val_f1": 0.999114,
+      "val_fpr": 1e-06,
+      "val_fnr": 0.0,
+      "val_brier_score": 9e-06
+    },
+    {
+      "model_name": "xgboost_undersampled",
+      "family": "XGBoost",
+      "resampling": "undersample",
+      "train_rows_used": 76503,
+      "train_time_s": 0.384,
+      "inference_latency_ms_per_row": 0.0004,
+      "val_threshold": 0.85,
+      "val_pr_auc": 0.999991,
+      "val_roc_auc": 1.0,
+      "val_precision": 0.99823,
+      "val_recall": 1.0,
+      "val_f1": 0.999114,
+      "val_fpr": 1e-06,
+      "val_fnr": 0.0,
+      "val_brier_score": 1e-05
+    },
+    {
+      "model_name": "decision_tree_balanced",
+      "family": "DecisionTree",
+      "resampling": "none",
+      "train_rows_used": 4463587,
+      "train_time_s": 33.506,
+      "inference_latency_ms_per_row": 0.000123,
+      "val_threshold": 0.995393,
+      "val_pr_auc": 0.99823,
+      "val_roc_auc": 0.999999,
+      "val_precision": 0.991213,
+      "val_recall": 1.0,
+      "val_f1": 0.995587,
+      "val_fpr": 5e-06,
+      "val_fnr": 0.0,
+      "val_brier_score": 0.000157
+    },
+    {
+      "model_name": "logistic_regression_balanced",
+      "family": "LogisticRegression",
+      "resampling": "none",
+      "train_rows_used": 4463587,
+      "train_time_s": 32.826,
+      "inference_latency_ms_per_row": 0.000148,
+      "val_threshold": 0.99,
+      "val_pr_auc": 0.609282,
+      "val_roc_auc": 0.998387,
+      "val_precision": 0.756614,
+      "val_recall": 0.507092,
+      "val_f1": 0.607219,
+      "val_fpr": 9.4e-05,
+      "val_fnr": 0.492908,
+      "val_brier_score": 0.017638
+    }
+  ],
+  "skipped_experiments": [
+    {
+      "model_name": "logistic_regression_smote",
+      "reason": "Skipped because training split (4,463,587 rows) exceeds 1,000,000-row RAM guard."
+    },
+    {
+      "model_name": "random_forest_oversampled",
+      "reason": "Skipped because training split (4,463,587 rows) exceeds 1,000,000-row RAM guard."
+    }
+  ],
+  "tuning_trials": [
+    {
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "min_child_weight": 5,
+        "n_estimators": 200,
+        "reg_lambda": 2.0,
+        "subsample": 0.8
+      },
+      "val_pr_auc": 1.0
+    },
+    {
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "min_child_weight": 5,
+        "n_estimators": 200,
+        "reg_lambda": 5.0,
+        "subsample": 0.8
+      },
+      "val_pr_auc": 1.0
+    },
+    {
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "min_child_weight": 5,
+        "n_estimators": 350,
+        "reg_lambda": 2.0,
+        "subsample": 0.8
+      },
+      "val_pr_auc": 1.0
+    },
+    {
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "min_child_weight": 5,
+        "n_estimators": 350,
+        "reg_lambda": 5.0,
+        "subsample": 0.8
+      },
+      "val_pr_auc": 1.0
+    },
+    {
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "min_child_weight": 20,
+        "n_estimators": 200,
+        "reg_lambda": 2.0,
+        "subsample": 0.8
+      },
+      "val_pr_auc": 1.0
+    },
+    {
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "min_child_weight": 20,
+        "n_estimators": 200,
+        "reg_lambda": 5.0,
+        "subsample": 0.8
+      },
+      "val_pr_auc": 1.0
+    },
+    {
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "min_child_weight": 20,
+        "n_estimators": 350,
+        "reg_lambda": 2.0,
+        "subsample": 0.8
+      },
+      "val_pr_auc": 1.0
+    },
+    {
+      "params": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.05,
+        "max_depth": 4,
+        "min_child_weight": 20,
+        "n_estimators": 350,
+        "reg_lambda": 5.0,
+        "subsample": 0.8
+      },
+      "val_pr_auc": 1.0
+    }
+  ],
+  "global_feature_importance": [
+    {
+      "feature": "amount_to_old_balance_org_ratio",
+      "importance": 0.338285,
+      "raw_importance": 0.338285,
+      "method": "model_feature_importances"
+    },
+    {
+      "feature": "amount_exceeds_old_balance_org",
+      "importance": 0.145041,
+      "raw_importance": 0.145041,
+      "method": "model_feature_importances"
+    },
+    {
+      "feature": "oldbalanceOrg",
+      "importance": 0.067228,
+      "raw_importance": 0.067228,
+      "method": "model_feature_importances"
+    },
+    {
+      "feature": "amount",
+      "importance": 0.057009,
+      "raw_importance": 0.057009,
+      "method": "model_feature_importances"
+    },
+    {
+      "feature": "type_CASH_IN",
+      "importance": 0.05311,
+      "raw_importance": 0.05311,
+      "method": "model_feature_importances"
+    },
+    {
+      "feature": "log_oldbalance_org",
+      "importance": 0.052604,
+      "raw_importance": 0.052604,
+      "method": "model_feature_importances"
+    },
+    {
+      "feature": "dest_is_merchant",
+      "importance": 0.049554,
+      "raw_importance": 0.049554,
+      "method": "model_feature_importances"
+    },
+    {
+      "feature": "log_amount",
+      "importance": 0.046637,
+      "raw_importance": 0.046637,
+      "method": "model_feature_importances"
+    },
+    {
+      "feature": "type_PAYMENT",
+      "importance": 0.045939,
+      "raw_importance": 0.045939,
+      "method": "model_feature_importances"
+    },
+    {
+      "feature": "type_TRANSFER",
+      "importance": 0.034246,
+      "raw_importance": 0.034246,
+      "method": "model_feature_importances"
+    },
+    {
+      "feature": "type_CASH_OUT",
+      "importance": 0.028902,
+      "raw_importance": 0.028902,
+      "method": "model_feature_importances"
+    },
+    {
+      "feature": "amount_to_old_balance_dest_ratio",
+      "importance": 0.024136,
+      "raw_importance": 0.024136,
+      "method": "model_feature_importances"
+    },
+    {
+      "feature": "log_oldbalance_dest",
+      "importance": 0.013036,
+      "raw_importance": 0.013036,
+      "method": "model_feature_importances"
+    },
+    {
+      "feature": "hour_of_day",
+      "importance": 0.012373,
+      "raw_importance": 0.012373,
+      "method": "model_feature_importances"
+    },
+    {
+      "feature": "oldbalanceDest",
+      "importance": 0.010482,
+      "raw_importance": 0.010482,
+      "method": "model_feature_importances"
+    },
+    {
+      "feature": "dest_balance_was_zero",
+      "importance": 0.008993,
+      "raw_importance": 0.008993,
+      "method": "model_feature_importances"
+    },
+    {
+      "feature": "org_balance_was_zero",
+      "importance": 0.007462,
+      "raw_importance": 0.007462,
+      "method": "model_feature_importances"
+    },
+    {
+      "feature": "hour_sin",
+      "importance": 0.00329,
+      "raw_importance": 0.00329,
+      "method": "model_feature_importances"
+    },
+    {
+      "feature": "hour_cos",
+      "importance": 0.001037,
+      "raw_importance": 0.001037,
+      "method": "model_feature_importances"
+    },
+    {
+      "feature": "type_DEBIT",
+      "importance": 0.000636,
+      "raw_importance": 0.000636,
+      "method": "model_feature_importances"
+    }
+  ],
+  "shap_summary": [
+    {
+      "feature": "amount_to_old_balance_org_ratio",
+      "mean_abs_shap": 0.212135
+    },
+    {
+      "feature": "amount_exceeds_old_balance_org",
+      "mean_abs_shap": 0.123705
+    },
+    {
+      "feature": "dest_is_merchant",
+      "mean_abs_shap": 0.029468
+    },
+    {
+      "feature": "type_PAYMENT",
+      "mean_abs_shap": 0.029219
+    },
+    {
+      "feature": "type_CASH_IN",
+      "mean_abs_shap": 0.028328
+    },
+    {
+      "feature": "amount",
+      "mean_abs_shap": 0.028229
+    },
+    {
+      "feature": "log_amount",
+      "mean_abs_shap": 0.026877
+    },
+    {
+      "feature": "type_CASH_OUT",
+      "mean_abs_shap": 0.023824
+    },
+    {
+      "feature": "amount_to_old_balance_dest_ratio",
+      "mean_abs_shap": 0.019011
+    },
+    {
+      "feature": "oldbalanceOrg",
+      "mean_abs_shap": 0.017341
+    },
+    {
+      "feature": "log_oldbalance_org",
+      "mean_abs_shap": 0.013857
+    },
+    {
+      "feature": "type_TRANSFER",
+      "mean_abs_shap": 0.011908
+    },
+    {
+      "feature": "log_oldbalance_dest",
+      "mean_abs_shap": 0.010486
+    },
+    {
+      "feature": "oldbalanceDest",
+      "mean_abs_shap": 0.00937
+    },
+    {
+      "feature": "dest_balance_was_zero",
+      "mean_abs_shap": 0.007814
+    },
+    {
+      "feature": "hour_of_day",
+      "mean_abs_shap": 0.005981
+    },
+    {
+      "feature": "hour_sin",
+      "mean_abs_shap": 0.002738
+    },
+    {
+      "feature": "org_balance_was_zero",
+      "mean_abs_shap": 0.002041
+    },
+    {
+      "feature": "hour_cos",
+      "mean_abs_shap": 0.001908
+    },
+    {
+      "feature": "type_DEBIT",
+      "mean_abs_shap": 0.00014
+    }
+  ],
+  "explainer_method": "shap_tree",
+  "runtime_s": 698.25,
+  "peak_rss_mb": 3535.55,
+  "library_versions": {
+    "python": "3.11.15",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3",
+    "scikit_learn": "1.6.1",
+    "xgboost": "3.0.5",
+    "imbalanced_learn": "0.13.0"
+  },
+  "random_state": 42,
+  "shared_split": {
+    "strategy": "step_boundary_chronological",
+    "train_frac": 0.7,
+    "val_frac": 0.15,
+    "test_frac": 0.15,
+    "train_rows": 4463587,
+    "val_rows": 980416,
+    "test_rows": 918617,
+    "train_fraud": 3643,
+    "val_fraud": 564,
+    "test_fraud": 4006,
+    "train_fraud_rate": 0.000816,
+    "val_fraud_rate": 0.000575,
+    "test_fraud_rate": 0.004361,
+    "train_step_range": [
+      1,
+      323
+    ],
+    "val_step_range": [
+      324,
+      378
+    ],
+    "test_step_range": [
+      379,
+      743
+    ],
+    "note": "Chronological split keeps earlier hours strictly in training and later hours in validation/test. Preprocessing and resampling are fit on training data only."
+  }
+}

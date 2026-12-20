@@ -1,0 +1,33 @@
+# Render Blueprint for low-cost FastAPI backend deployment
+# NOTE: Free Render web services have ephemeral local filesystems.
+# Local SQLite data resets on restart/redeploy; upgrade DATABASE_URL to
+# managed PostgreSQL for durable prediction history.
+
+services:
+  - type: web
+    name: intelligent-fraud-detection-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.15"
+      - key: APP_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      # Explicit profile selection (no silent fallback):
+      # Options: pre_transaction | remove_balance_draining | post_settlement_log
+      - key: ACTIVE_MODEL_PROFILE
+        value: remove_balance_draining
+      - key: DATABASE_URL
+        value: sqlite:///./data/fraud_detection.db
+      - key: CORS_ORIGINS
+        sync: false
+      - key: ENABLE_SHAP_ON_SINGLE_PREDICT
+        value: "true"
+      - key: RATE_LIMIT_REQUESTS_PER_MIN
+        value: "120"

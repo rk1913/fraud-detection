@@ -1,0 +1,247 @@
+{
+  "generated_at": "2026-12-20T05:31:14.455423+00:00",
+  "dataset_source": "PS_20174392719_1491204439457_log.csv",
+  "dataset_file_size_bytes": 493534783,
+  "is_real_paysim": true,
+  "quick_mode": false,
+  "run_tuning": true,
+  "threshold_objective": "f1",
+  "random_state": 42,
+  "shared_split": {
+    "strategy": "step_boundary_chronological",
+    "train_frac": 0.7,
+    "val_frac": 0.15,
+    "test_frac": 0.15,
+    "train_rows": 4463587,
+    "val_rows": 980416,
+    "test_rows": 918617,
+    "train_fraud": 3643,
+    "val_fraud": 564,
+    "test_fraud": 4006,
+    "train_fraud_rate": 0.000816,
+    "val_fraud_rate": 0.000575,
+    "test_fraud_rate": 0.004361,
+    "train_step_range": [
+      1,
+      323
+    ],
+    "val_step_range": [
+      324,
+      378
+    ],
+    "test_step_range": [
+      379,
+      743
+    ],
+    "note": "Chronological split keeps earlier hours strictly in training and later hours in validation/test. Preprocessing and resampling are fit on training data only."
+  },
+  "modes": {
+    "pre_transaction": {
+      "feature_mode": "pre_transaction",
+      "model_name": "logistic_regression_balanced",
+      "model_version": "pre_transaction_v20261220_050415",
+      "threshold": 0.94,
+      "feature_count": 21,
+      "validation_pr_auc": 1.0,
+      "validation_roc_auc": 1.0,
+      "validation_f1": 1.0,
+      "test_pr_auc": 0.999973,
+      "test_roc_auc": 1.0,
+      "test_precision": 1.0,
+      "test_recall": 0.997753,
+      "test_f1": 0.998875,
+      "test_fpr": 0.0,
+      "test_fnr": 0.002247,
+      "test_brier_score": 0.000229,
+      "calibration_summary": {
+        "mean_abs_calibration_error": 0.005626,
+        "max_abs_calibration_error": 0.037708,
+        "bins": 10
+      },
+      "test_confusion_matrix": {
+        "tn": 914611,
+        "fp": 0,
+        "fn": 9,
+        "tp": 3997
+      },
+      "train_time_s": 22.289,
+      "inference_latency_ms_per_row": 0.000297,
+      "explainer_method": "shap_linear",
+      "top_shap_features": [
+        {
+          "feature": "log_oldbalance_dest",
+          "mean_abs_shap": 4.984569
+        },
+        {
+          "feature": "type_CASH_IN",
+          "mean_abs_shap": 4.153384
+        },
+        {
+          "feature": "dest_is_merchant",
+          "mean_abs_shap": 3.730939
+        },
+        {
+          "feature": "type_PAYMENT",
+          "mean_abs_shap": 3.730939
+        },
+        {
+          "feature": "org_balance_was_zero",
+          "mean_abs_shap": 3.206819
+        },
+        {
+          "feature": "amount_to_old_balance_dest_ratio",
+          "mean_abs_shap": 2.304889
+        },
+        {
+          "feature": "amount_to_old_balance_org_ratio",
+          "mean_abs_shap": 2.212548
+        },
+        {
+          "feature": "type_CASH_OUT",
+          "mean_abs_shap": 2.182122
+        },
+        {
+          "feature": "log_oldbalance_org",
+          "mean_abs_shap": 1.243417
+        },
+        {
+          "feature": "amount_exceeds_old_balance_org",
+          "mean_abs_shap": 1.091698
+        }
+      ],
+      "skipped_experiments": [
+        {
+          "model_name": "logistic_regression_smote",
+          "reason": "Skipped because training split (4,463,587 rows) exceeds 1,000,000-row RAM guard."
+        },
+        {
+          "model_name": "random_forest_oversampled",
+          "reason": "Skipped because training split (4,463,587 rows) exceeds 1,000,000-row RAM guard."
+        }
+      ]
+    },
+    "post_settlement_log": {
+      "feature_mode": "post_settlement_log",
+      "model_name": "decision_tree_balanced",
+      "model_version": "post_settlement_log_v20261220_050415",
+      "threshold": 0.999909,
+      "feature_count": 32,
+      "validation_pr_auc": 1.0,
+      "validation_roc_auc": 1.0,
+      "validation_f1": 1.0,
+      "test_pr_auc": 0.998508,
+      "test_roc_auc": 0.999199,
+      "test_precision": 1.0,
+      "test_recall": 0.995257,
+      "test_f1": 0.997623,
+      "test_fpr": 0.0,
+      "test_fnr": 0.004743,
+      "test_brier_score": 0.000195,
+      "calibration_summary": {
+        "mean_abs_calibration_error": 0.008802,
+        "max_abs_calibration_error": 0.017598,
+        "bins": 2
+      },
+      "test_confusion_matrix": {
+        "tn": 914611,
+        "fp": 0,
+        "fn": 19,
+        "tp": 3987
+      },
+      "train_time_s": 85.665,
+      "inference_latency_ms_per_row": 0.000188,
+      "explainer_method": "shap_tree",
+      "top_shap_features": [
+        {
+          "feature": "amount_equals_old_balance_org",
+          "mean_abs_shap": 0.480625
+        },
+        {
+          "feature": "org_balance_was_zero",
+          "mean_abs_shap": 0.01039
+        },
+        {
+          "feature": "receiver_balance_change",
+          "mean_abs_shap": 0.008598
+        },
+        {
+          "feature": "amount",
+          "mean_abs_shap": 0.008316
+        },
+        {
+          "feature": "oldbalanceDest",
+          "mean_abs_shap": 0.006535
+        },
+        {
+          "feature": "sender_balance_change",
+          "mean_abs_shap": 0.005515
+        },
+        {
+          "feature": "log_amount",
+          "mean_abs_shap": 0.004987
+        },
+        {
+          "feature": "abs_receiver_balance_error",
+          "mean_abs_shap": 0.004355
+        },
+        {
+          "feature": "receiver_balance_error",
+          "mean_abs_shap": 0.003991
+        },
+        {
+          "feature": "hour_cos",
+          "mean_abs_shap": 0.003313
+        }
+      ],
+      "skipped_experiments": [
+        {
+          "model_name": "logistic_regression_smote",
+          "reason": "Skipped because training split (4,463,587 rows) exceeds 1,000,000-row RAM guard."
+        },
+        {
+          "model_name": "random_forest_oversampled",
+          "reason": "Skipped because training split (4,463,587 rows) exceeds 1,000,000-row RAM guard."
+        }
+      ]
+    }
+  },
+  "deltas_post_minus_pre": {
+    "feature_count": 11,
+    "threshold": 0.059909,
+    "test_pr_auc": -0.001465,
+    "test_roc_auc": -0.000801,
+    "test_precision": 0.0,
+    "test_recall": -0.002496,
+    "test_f1": -0.001252,
+    "test_fpr": 0.0,
+    "test_brier_score": -3.4e-05,
+    "inference_latency_ms_per_row": -0.000109
+  },
+  "simulator_shortcuts_detected": [
+    {
+      "rank": 3,
+      "feature": "receiver_balance_change",
+      "mean_abs_shap": 0.008598,
+      "reason": "Depends on post-transaction balance (newbalanceOrig/newbalanceDest); unavailable prior to authorization and prone to PaySim simulator artifacts."
+    },
+    {
+      "rank": 6,
+      "feature": "sender_balance_change",
+      "mean_abs_shap": 0.005515,
+      "reason": "Depends on post-transaction balance (newbalanceOrig/newbalanceDest); unavailable prior to authorization and prone to PaySim simulator artifacts."
+    },
+    {
+      "rank": 8,
+      "feature": "abs_receiver_balance_error",
+      "mean_abs_shap": 0.004355,
+      "reason": "Depends on post-transaction balance (newbalanceOrig/newbalanceDest); unavailable prior to authorization and prone to PaySim simulator artifacts."
+    },
+    {
+      "rank": 9,
+      "feature": "receiver_balance_error",
+      "mean_abs_shap": 0.003991,
+      "reason": "Depends on post-transaction balance (newbalanceOrig/newbalanceDest); unavailable prior to authorization and prone to PaySim simulator artifacts."
+    }
+  ],
+  "disclaimer": "Neither experiment represents real banking production performance. PaySim is a synthetic mobile-money simulation."
+}
