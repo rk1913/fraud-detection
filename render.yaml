@@ -8,6 +8,7 @@ services:
     name: intelligent-fraud-detection-api
     runtime: python
     plan: free
+    region: singapore
     buildCommand: pip install -r requirements-api.txt
     startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
@@ -24,7 +25,7 @@ services:
       - key: ACTIVE_MODEL_PROFILE
         value: remove_balance_draining
       - key: DATABASE_URL
-        value: sqlite:///./data/fraud_detection.db
+        sync: false
       - key: CORS_ORIGINS
         sync: false
       # Safe Render Free defaults (512 MB RAM); set ENABLE_SHAP_ON_SINGLE_PREDICT="false" if OOM occurs
